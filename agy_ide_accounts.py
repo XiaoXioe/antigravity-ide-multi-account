@@ -178,9 +178,9 @@ def find_email_in_word(w: str) -> Optional[str]:
         Optional[str]: The extracted email address if found, else None.
     """
     n = len(w)
-    for l in range(n, 11, -1):
-        for i in range(0, n - l + 1):
-            sub = w[i : i + l]
+    for length_val in range(n, 11, -1):
+        for i in range(0, n - length_val + 1):
+            sub = w[i : i + length_val]
             missing = len(sub) % 4
             if missing:
                 sub += "=" * (4 - missing)
