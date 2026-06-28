@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Get the directory of this script
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Run python directly if available
+if command -v python3 &>/dev/null; then
+    python3 "$SCRIPT_DIR/agy_ide_accounts.py" "$@"
+else
+    # Run the python script inside the nix-shell environment
+    nix-shell "$SCRIPT_DIR/shell.nix" --run "python3 $SCRIPT_DIR/agy_ide_accounts.py $*"
+fi
